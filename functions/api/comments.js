@@ -53,11 +53,7 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  // Keep posting locked until bot protection is ready.
-  return reply(
-    { error: "Security checks are under development." },
-    503
-  );
+  return saveComment(request, env);
 }
 
 async function saveComment(request, env) {
@@ -129,6 +125,48 @@ async function saveComment(request, env) {
         error: "Please enter 1 to 1000 characters."
       }, 400);
     }
+
+        const token = data?.token;
+
+    if (!env.TURNSTILE_SECRET) {
+      return reply({
+        error: "Service unavailable."
+      }, 503);
+    }
+
+    if (typeof token !== "string" ||
+        !token || token.length > 2048) {
+      return reply({
+        error: "Security verification required."
+      }, 403);
+    }
+
+    const verification = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          secret: env.TURNSTILE_SECRET,
+          response: token,
+          remoteip: ip
+        })
+      }
+    );
+
+    const check = await verification.json();
+
+    if (!verification.ok ||
+        check.success !== true ||
+        check.hostname !== "equilune-website.pages.dev" ||
+        check.action !== "comment") {
+      return reply({
+        error: "Security verification failed."
+      }, 403);
+    }
+
 
     const normalized = body.normalize("NFKC")
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
