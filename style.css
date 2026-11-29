@@ -33,22 +33,16 @@ img{width:100%;max-width:900px;height:auto}
 .equilune-footer{border-top:1px solid #e2e6ed;padding:30px 16px 55px;font-size:16px;line-height:1.8}
 .equilune-footer .brand{margin:8px 0}
 
-/* Shared responsive navigation: original mobile typography */
-.equilune-header .shared-mobile-menu { display: none; }
-@media (max-width: 768px) {
-  .equilune-header { display:flex; align-items:center; justify-content:space-between; position:relative; padding:18px 22px; text-align:left; }
-  .equilune-header .brand { font-family:Georgia,serif; font-size:21px; font-weight:bold; letter-spacing:3px; }
-  .equilune-header .desktop-navigation { display:none !important; }
-  .equilune-header .shared-mobile-menu { display:block; }
-  .shared-mobile-menu summary { list-style:none; cursor:pointer; font-size:28px; color:#172646; }
-  .shared-mobile-menu summary::-webkit-details-marker { display:none; }
-  .equilune-header .shared-mobile-menu nav { display:block; position:absolute; top:100%; left:0; right:0; z-index:1000; margin:0; padding:12px 25px 30px; background:white; text-align:left; font:initial; color:#172646; border-bottom:1px solid #e2e6ed; box-shadow:0 8px 15px rgba(0,0,0,.06); max-height:75vh; overflow-y:auto; }
-  .equilune-header .shared-mobile-menu:not([open]) nav { display:none; }
-  .equilune-header .shared-mobile-menu nav a { display:block; padding:15px 0; border-bottom:1px solid #e9ecf1; color:#172646; text-decoration:none; }
-  .shared-mobile-menu .nav-title { font-family:Georgia,serif; font-size:19px; font-weight:bold; line-height:1.4; letter-spacing:.3px; }
-  .shared-mobile-menu .nav-subtitle { font-size:12px; font-weight:normal; line-height:1.5; color:#68748a; margin-top:4px; }
-}
-
-/* Explicit desktop/mobile visibility */
-@media (min-width:769px) { .equilune-header .shared-mobile-menu { display:none !important; } }
-@media (max-width:768px) { .equilune-header .shared-mobile-menu { display:block !important; } .equilune-header .shared-mobile-menu summary { display:block; list-style:none; } .equilune-header .shared-mobile-menu summary::marker { content:""; } }
+/* Shared header: compact links and full menu on all screen sizes */
+.equilune-header { position:relative; display:block; text-align:center; padding:24px 16px; }
+.equilune-header .brand { display:inline-block; font-family:Georgia,serif; font-weight:normal; font-size:20px; letter-spacing:.24em; }
+.equilune-header .desktop-navigation { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin-top:16px; font:12px/1.7 system-ui,sans-serif; }
+.equilune-header .shared-mobile-menu { display:block; }
+.equilune-header .shared-mobile-menu summary { position:absolute; top:12px; right:12px; display:flex; align-items:center; justify-content:center; width:36px; height:36px; list-style:none; cursor:pointer; font:22px/1 Arial,sans-serif; color:#172646; }
+.equilune-header .shared-mobile-menu summary::-webkit-details-marker { display:none; }
+.equilune-header .shared-mobile-menu summary::marker { content:""; }
+.equilune-header .shared-mobile-menu nav { display:block; position:absolute; top:100%; left:0; right:0; z-index:1000; margin:0; padding:12px 25px 30px; background:white; text-align:left; font:16px/1.5 "Times New Roman",serif; color:#172646; border-bottom:1px solid #e2e6ed; box-shadow:0 8px 15px rgba(0,0,0,.06); max-height:75vh; overflow-y:auto; }
+.equilune-header .shared-mobile-menu:not([open]) nav { display:none; }
+.equilune-header .shared-mobile-menu nav a { display:block; padding:15px 0; border-bottom:1px solid #e9ecf1; color:#172646; text-decoration:none; }
+.equilune-header .shared-mobile-menu .nav-title { display:block; font-family:Georgia,serif; font-size:19px; font-weight:bold; line-height:1.4; letter-spacing:.3px; }
+.equilune-header .shared-mobile-menu .nav-subtitle { display:block; font-family:"Times New Roman",serif; font-size:12px; font-weight:normal; line-height:1.5; color:#68748a; margin-top:4px; }
