@@ -60,3 +60,27 @@
     }
   });
 })();
+
+(() => {
+  const footer = document.querySelector('.equilune-footer');
+  if (!footer || footer.querySelector('.ai-note')) return;
+
+  footer.insertAdjacentHTML('afterbegin', `
+    <details class="ai-note" style="
+      max-width:640px;
+      margin:0 auto 30px;
+      color:#68748a;
+      font-size:13px;
+      line-height:1.8;
+    ">
+      <summary style="cursor:pointer;">
+        A Small Note
+      </summary>
+      <div style="text-align:left;padding:12px 8px;">
+        <p>I have made extensive use of AI to help build this website, supplement my knowledge in specialist areas, and express my ideas in a language other than my native language.</p>
+        <p>If you notice any inaccuracies or awkward expressions, please let me know in the comments section of <a href="10join.html" style="color:#365a8c;">10 JOIN THE CONVERSATION</a>.</p>
+        <p>Thank you!</p>
+      </div>
+    </details>
+  `);
+})();
