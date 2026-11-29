@@ -1,184 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Equilune Calendar</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.PNG?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.PNG?v=3">
-<link rel="shortcut icon" href="/favicon.PNG?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.PNG?v=3">
+  <link rel="shortcut icon" href="/favicon.PNG?v=3">
   <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
 </head>
-
 <body>
-
-<div class="site-layout">
-
-  <!-- PC用サイドメニュー -->
-  <aside class="sidebar">
-    <a href="index.html" class="site-logo">EQUILUNE</a>
-
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html">
-        <span class="nav-title">00 HOME</span>
-        <span class="nav-subtitle">The Equilune Calendar</span>
-      </a>
-
-      <a href="01what.html">
-        <span class="nav-title">01 WHAT?</span>
-        <span class="nav-subtitle">The Calendar &amp; Theme Weeks</span>
-      </a>
-
-      <a href="02why.html">
-        <span class="nav-title">02 WHY?</span>
-        <span class="nav-subtitle">Why Change the Calendar Now?</span>
-      </a>
-
-      <a href="03the-idea.html">
-        <span class="nav-title">03 THE IDEA</span>
-        <span class="nav-subtitle">Social Defragmentation</span>
-      </a>
-
-      <a href="04benefits.html">
-        <span class="nav-title">04 BENEFITS</span>
-        <span class="nav-subtitle">What Could Improve?</span>
-      </a>
-
-      <a href="05modules.html">
-        <span class="nav-title">05 THE MODULES</span>
-        <span class="nav-subtitle">Ideas Beyond the Calendar</span>
-      </a>
-
-      <a href="06change.html">
-        <span class="nav-title">06 A DIFFERENT KIND OF CHANGE</span>
-        <span class="nav-subtitle">Re-editing, Not Revolution</span>
-      </a>
-
-      <a href="07questions.html">
-        <span class="nav-title">07 OPEN QUESTIONS</span>
-        <span class="nav-subtitle">Challenges to Solve</span>
-      </a>
-
-      <a href="08how.html">
-        <span class="nav-title">08 HOW?</span>
-        <span class="nav-subtitle">The Road to 2035</span>
-      </a>
-
-      <a href="09qa.html">
-        <span class="nav-title">09 Q&amp;A</span>
-        <span class="nav-subtitle">Practical Questions &amp; Answers</span>
-      </a>
-
-      <a href="10join.html">
-        <span class="nav-title">10 JOIN THE CONVERSATION</span>
-        <span class="nav-subtitle">Share Your Thoughts</span>
-      </a>
-    </nav>
-  </aside>
-
-  <!-- スマホ用ヘッダー -->
-  <header class="mobile-header">
-    <a href="index.html" class="site-logo">EQUILUNE</a>
-
-    <details class="mobile-menu">
-      <summary aria-label="Open navigation menu">☰</summary>
-
-      <nav class="site-nav" aria-label="Mobile navigation">
-        <a href="index.html">
-          <span class="nav-title">00 HOME</span>
-          <span class="nav-subtitle">The Equilune Calendar</span>
-        </a>
-
-        <a href="01what.html">
-          <span class="nav-title">01 WHAT?</span>
-          <span class="nav-subtitle">The Calendar &amp; Theme Weeks</span>
-        </a>
-
-        <a href="02why.html">
-          <span class="nav-title">02 WHY?</span>
-          <span class="nav-subtitle">Why Change the Calendar Now?</span>
-        </a>
-
-        <a href="03the-idea.html">
-          <span class="nav-title">03 THE IDEA</span>
-          <span class="nav-subtitle">Social Defragmentation</span>
-        </a>
-
-        <a href="04benefits.html">
-          <span class="nav-title">04 BENEFITS</span>
-          <span class="nav-subtitle">What Could Improve?</span>
-        </a>
-
-        <a href="05modules.html">
-          <span class="nav-title">05 THE MODULES</span>
-          <span class="nav-subtitle">Ideas Beyond the Calendar</span>
-        </a>
-
-        <a href="06change.html">
-          <span class="nav-title">06 A DIFFERENT KIND OF CHANGE</span>
-          <span class="nav-subtitle">Re-editing, Not Revolution</span>
-        </a>
-
-        <a href="07questions.html">
-          <span class="nav-title">07 OPEN QUESTIONS</span>
-          <span class="nav-subtitle">Challenges to Solve</span>
-        </a>
-
-        <a href="08how.html">
-          <span class="nav-title">08 HOW?</span>
-          <span class="nav-subtitle">The Road to 2035</span>
-        </a>
-
-        <a href="09qa.html">
-          <span class="nav-title">09 Q&amp;A</span>
-          <span class="nav-subtitle">Practical Questions &amp; Answers</span>
-        </a>
-
-        <a href="10join.html">
-          <span class="nav-title">10 JOIN THE CONVERSATION</span>
-          <span class="nav-subtitle">Share Your Thoughts</span>
-        </a>
-      </nav>
-    </details>
-  </header>
-
-  <!-- メインコンテンツ -->
-  <main class="main-content">
-  
-  <h1>The Equilune Calendar</h1>
-  
+<div data-equilune-header></div>
+<main class="main-content">
+<h1>The Equilune Calendar</h1>
 <p>Two Ideas, One Calendar.<br>
 The Equilune Calendar explores two connected ideas:<br>
-  
- <br><br><br>
-
+<br><br><br>
 <b>1:  A simpler calendar.</b><br><br>
 A perpetual calendar with 30-day months  <br><br>
 The same date always falls on the same weekday.<br><br>
-
 Every month has 30 days.<br><br>
 At the end of each month and year, <br>we add "Weekless Days".<br><br>
 If Saturdays, Sundays, and Weekless Days are days off, <br> there are 125 days off each year (126 in leap years).<br><br>
 Regular time off. Predictable schedules.<br>
-
 <br><br><br>
 <b>2:  A new way to organize holidays.</b><br><br>
 Turning holidays into themed weeks<br><br>
-
 There are countless commemorative days, and more will come.<br><br>
 To give these occasions deeper meaning, <br>what if we stopped treating commemorative days as automatic days off?<br><br>
 Without reducing the number of days off.<br><br>
 12 months. 12 themed weeks.<br><br>
 Even as new commemorative days are added,<br> there’s room for them.<br>
-  
+</p>
 <hr style="width: 80px; border: none; border-top: 1px solid #ccc; margin: 40px auto;">
-<br>     
+<br>
 Together, they invite us to reconsider something <br>we have inherited for generations:<br>
 <br>
 Does the way we organize time still serve <br>the way we live?
 <br><br><br>
-
 This is our answer:<br>
 The Equilune Calendar<br>
 <br>
@@ -188,16 +48,9 @@ A proposal to rethink <br>
 how we spend our time<br>
 and how we pass on our cultures.<br>
 <br><br>
-</p>
 <br><br><br>
-
-<a href="https://raw.githubusercontent.com/EquiluneCalendaqr/equilune-website/refs/heads/main/annual-equilune-calendar-basic-v2.PNG"
-   target="_blank">
-
-  <img
-    src="https://raw.githubusercontent.com/EquiluneCalendaqr/equilune-website/refs/heads/main/annual-equilune-calendar-basic-v2.PNG"
-    alt="Annual Equilune Calendar - Basic Version"
-  >
+<a href="https://raw.githubusercontent.com/EquiluneCalendaqr/equilune-website/refs/heads/main/annual-equilune-calendar-basic-v2.PNG" target="_blank">
+  <img src="https://raw.githubusercontent.com/EquiluneCalendaqr/equilune-website/refs/heads/main/annual-equilune-calendar-basic-v2.PNG" alt="Annual Equilune Calendar - Basic Version">
 </a>
 <p>
 <br><br><br>
@@ -212,9 +65,7 @@ How interest rates and statistics work?<br>
 Explore each topic in the menu to learn more.<br>
 <br><br><br>
 </p>
-
 </main>
-</div>
-
+<div data-equilune-footer></div>
 </body>
 </html>
