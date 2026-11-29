@@ -8,13 +8,56 @@ const button = form.querySelector('button[type="submit"]');
 const status = document.getElementById('post-status');
 const widget = form.querySelector('.cf-turnstile');
 
+const testMode = new URLSearchParams(
+  window.location.search
+).get('test') === '1';
+
 let busy = false;
+let testKey = '';
 
 function element(tag, className, text) {
   const el = document.createElement(tag);
   el.className = className;
   el.textContent = text;
   return el;
+}
+
+if (testMode) {
+  const panel = document.createElement('div');
+  panel.style.margin = '16px 0';
+
+  const label = element(
+    'label', '', 'Administrator test key'
+  );
+
+  label.htmlFor = 'posting-test-key';
+
+  const keyInput = document.createElement('input');
+  keyInput.type = 'password';
+  keyInput.id = 'posting-test-key';
+  keyInput.autocomplete = 'off';
+  keyInput.maxLength = 512;
+  keyInput.style.width = '100%';
+  keyInput.style.boxSizing = 'border-box';
+  keyInput.style.padding = '10px';
+  keyInput.style.marginTop = '8px';
+
+  keyInput.addEventListener('input', () => {
+    testKey = keyInput.value;
+    refresh();
+  });
+
+  panel.append(
+    label,
+    keyInput,
+    element(
+      'p',
+      'preview-note',
+      'Administrator testing mode'
+    )
+  );
+
+  form.prepend(panel);
 }
 
 async function loadComments() {
@@ -119,7 +162,8 @@ function refresh() {
     busy ||
     !input.value.trim() ||
     input.value.length > 1000 ||
-    !token();
+    !token() ||
+    (testMode && !testKey);
 }
 
 input.addEventListener('input', refresh);
@@ -133,7 +177,8 @@ form.addEventListener('submit', async event => {
     busy ||
     !input.value.trim() ||
     !token() ||
-    input.value.length > 1000
+    input.value.length > 1000 ||
+    (testMode && !testKey)
   ) return;
 
   busy = true;
@@ -142,12 +187,18 @@ form.addEventListener('submit', async event => {
 
   status.textContent = 'Submitting...';
 
+  const headers = {
+    'Content-Type': 'application/json'
+  };
+
+  if (testMode) {
+    headers['X-Posting-Test-Key'] = testKey;
+  }
+
   try {
     const response = await fetch('/api/comments', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers,
       body: JSON.stringify({
         body: input.value,
         token: token()
@@ -188,4 +239,3 @@ form.addEventListener('submit', async event => {
 
 refresh();
 loadComments();
-
