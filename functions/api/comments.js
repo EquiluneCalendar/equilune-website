@@ -45,12 +45,58 @@ async function hashIP(ip, secret) {
     .join("");
 }
 
+async function verifyTestKey(request, env) {
+  const expected = env.POSTING_TEST_SECRET;
+  const supplied = request.headers.get(
+    "X-Posting-Test-Key"
+  );
+
+  if (!expected || expected.length < 32 ||
+      !supplied || supplied.length > 512) {
+    return false;
+  }
+
+  const encoder = new TextEncoder();
+
+  const a = new Uint8Array(
+    await crypto.subtle.digest(
+      "SHA-256", encoder.encode(expected)
+    )
+  );
+
+  const b = new Uint8Array(
+    await crypto.subtle.digest(
+      "SHA-256", encoder.encode(supplied)
+    )
+  );
+
+  let difference = 0;
+
+  for (let i = 0; i < a.length; i++) {
+    difference |= a[i] ^ b[i];
+  }
+
+  return difference === 0;
+}
+
 export async function onRequestPost({ request, env }) {
+  if (
+    request.headers.get("Origin") !==
+    "https://equilune-website.pages.dev"
+  ) {
+    return reply({
+      error: "Invalid request origin."
+    }, 403);
+  }
 
   if (env.POSTING_ENABLED !== "true") {
-    return reply(
-      { error: "Public posting is not yet open." }, 403
-    );
+    const allowed = await verifyTestKey(request, env);
+
+    if (!allowed) {
+      return reply({
+        error: "Public posting is not yet open."
+      }, 403);
+    }
   }
 
   return saveComment(request, env);
@@ -59,31 +105,34 @@ export async function onRequestPost({ request, env }) {
 async function saveComment(request, env) {
   try {
     if (!env.IP_HASH_SECRET ||
-        env.IP_HASH_SECRET.length < 32) {
-      return reply(
-        { error: "Service unavailable." }, 503
-      );
+        env.IP_HASH_SECRET.length < 32 ||
+        !env.TURNSTILE_SECRET) {
+      return reply({
+        error: "Service unavailable."
+      }, 503);
     }
 
     const ip = request.headers.get("CF-Connecting-IP");
 
     if (!ip) {
-      return reply(
-        { error: "Unable to verify request." }, 403
-      );
+      return reply({
+        error: "Unable to verify request."
+      }, 403);
     }
 
     if (!request.headers.get("Content-Type")
       ?.includes("application/json")) {
-      return reply(
-        { error: "Invalid request format." }, 415
-      );
+      return reply({
+        error: "Invalid request format."
+      }, 415);
     }
 
     const reader = request.body?.getReader();
 
     if (!reader) {
-      return reply({ error: "Empty request." }, 400);
+      return reply({
+        error: "Empty request."
+      }, 400);
     }
 
     const decoder = new TextDecoder();
@@ -92,15 +141,17 @@ async function saveComment(request, env) {
 
     while (true) {
       const { done, value } = await reader.read();
+
       if (done) break;
 
       size += value.byteLength;
 
       if (size > 16000) {
         await reader.cancel();
-        return reply(
-          { error: "Request too large." }, 413
-        );
+
+        return reply({
+          error: "Request too large."
+        }, 413);
       }
 
       raw += decoder.decode(value, { stream: true });
@@ -113,7 +164,9 @@ async function saveComment(request, env) {
     try {
       data = JSON.parse(raw);
     } catch {
-      return reply({ error: "Invalid request." }, 400);
+      return reply({
+        error: "Invalid request."
+      }, 400);
     }
 
     const body = typeof data?.body === "string"
@@ -126,13 +179,7 @@ async function saveComment(request, env) {
       }, 400);
     }
 
-        const token = data?.token;
-
-    if (!env.TURNSTILE_SECRET) {
-      return reply({
-        error: "Service unavailable."
-      }, 503);
-    }
+    const token = data?.token;
 
     if (typeof token !== "string" ||
         !token || token.length > 2048) {
@@ -166,7 +213,6 @@ async function saveComment(request, env) {
         error: "Security verification failed."
       }, 403);
     }
-
 
     const normalized = body.normalize("NFKC")
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
@@ -232,8 +278,8 @@ async function saveComment(request, env) {
       }, 429);
     }
 
-    return reply(
-      { error: "Unable to save comment." }, 500
-    );
+    return reply({
+      error: "Unable to save comment."
+    }, 500);
   }
 }
