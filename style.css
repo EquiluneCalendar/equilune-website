@@ -1,261 +1,34 @@
-body {
-  background-color: white;
-  color: #172646;
-  text-align: center;
-}
-
-img {
-  width: 100%;
-  max-width: 900px;
-  height: auto;
-}
-/* =========================
-   EQUILUNE SITE NAVIGATION
-   ========================= */
-
-/* 全体のレイアウト */
-.site-layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* PC用サイドバー */
-.sidebar {
-  width: 290px;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  padding: 32px 22px;
-  border-right: 1px solid #e2e6ed;
-  background: #ffffff;
-  text-align: left;
-}
-
-/* サイトロゴ */
-.site-logo {
-  display: block;
-  color: #172646;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  letter-spacing: 3px;
-  font-weight: bold;
-  text-decoration: none;
-  margin-bottom: 36px;
-}
-
-/* メニュー全体 */
-.site-nav {
-  display: flex;
-  flex-direction: column;
-}
-
-/* 各メニュー項目 */
-.site-nav a {
-  display: block;
-  padding: 15px 0;
-  border-bottom: 1px solid #e9ecf1;
-  text-decoration: none;
-  color: #172646;
-}
-
-/* 大きなメニュー名 */
-.nav-title {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 17px;
-  font-weight: bold;
-  line-height: 1.4;
-  letter-spacing: 0.3px;
-}
-
-/* 小さなサブタイトル */
-.nav-subtitle {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #68748a;
-}
-
-/* マウスを乗せたとき */
-.site-nav a:hover {
-  color: #637da5;
-}
-
-/* 本文 */
-.main-content {
-  flex: 1;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 40px 24px;
-  text-align: center;
-}
-
-/* PCではスマホ用ヘッダーを隠す */
-.mobile-header {
-  display: none;
-}
-
-/* =========================
-   MOBILE
-   ========================= */
-
-@media (max-width: 768px) {
-
-  .site-layout {
-    display: block;
-  }
-
-  /* PC用サイドバーを隠す */
-  .sidebar {
-    display: none;
-  }
-
-  /* スマホ用ヘッダー */
-  .mobile-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 22px;
-    border-bottom: 1px solid #e2e6ed;
-    position: relative;
-    background: white;
-    text-align: left;
-  }
-
-  .mobile-header .site-logo {
-    margin: 0;
-    font-size: 21px;
-  }
-
-  /* ハンバーガーメニュー */
-  .mobile-menu summary {
-    list-style: none;
-    cursor: pointer;
-    font-size: 28px;
-    color: #172646;
-  }
-
-  .mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* 開いたメニュー */
-  .mobile-menu nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: white;
-    padding: 12px 25px 30px;
-    border-bottom: 1px solid #e2e6ed;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.06);
-    max-height: 75vh;
-    overflow-y: auto;
-  }
-
-  .mobile-menu .nav-title {
-    font-size: 19px;
-  }
-
-  .mobile-menu .nav-subtitle {
-    font-size: 12px;
-  }
-
-  /* 本文 */
-  .main-content {
-    padding: 28px 16px;
-  }
-}
-
-/* =========================
-   EQUILUNE ARTICLE PAGES
-   ========================= */
-
-.equilune-article {
-  max-width: 760px;
-  margin: 0 auto;
-  color: #172646;
-}
-
-.equilune-article h1 {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  margin-bottom: 12px;
-  text-align: center;
-}
-
-.equilune-article .page-subtitle {
-  font-family: Georgia, serif;
-  font-size: 22px;
-  font-weight: normal;
-  text-align: center;
-  margin-bottom: 100px;
-  color: #68748a;
-}
-
-.article-body {
-  text-align: left;
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-.article-body p {
-  margin: 0 0 22px;
-}
-
-.article-body h2 {
-  font-family: Georgia, serif;
-  font-size: 28px;
-  margin: 55px 0 25px;
-}
-
-.article-body h3 {
-  font-family: Georgia, serif;
-  font-size: 22px;
-  margin: 45px 0 20px;
-}
-
-.article-body ul {
-  padding-left: 25px;
-  margin-bottom: 25px;
-}
-
-.article-body li {
-  margin-bottom: 10px;
-}
-
-.article-body a {
-  color: #365a8c;
-  text-decoration: underline;
-}
-
-.article-body hr {
-  border: none;
-  border-top: 1px solid #d9dfe8;
-  margin: 75px 0;
-}
-
-@media (max-width: 768px) {
-  .equilune-article h1 {
-    font-size: 30px;
-  }
-
-  .equilune-article .page-subtitle {
-    font-size: 19px;
-    margin-bottom: 75px;
-  }
-
-  .article-body {
-    font-size: 15px;
-    line-height: 1.85;
-  }
-
-  .article-body h2 {
-    font-size: 25px;
-  }
-
-  .article-body h3 {
-    font-size: 21px;
-  }
-}
+body{background-color:white;color:#172646;text-align:center}
+img{width:100%;max-width:900px;height:auto}
+.site-layout{display:flex;min-height:100vh}
+.sidebar{width:290px;flex-shrink:0;box-sizing:border-box;padding:32px 22px;border-right:1px solid #e2e6ed;background:#fff;text-align:left}
+.site-logo{display:block;color:#172646;font-family:Georgia,serif;font-size:25px;letter-spacing:3px;font-weight:bold;text-decoration:none;margin-bottom:36px}
+.site-nav{display:flex;flex-direction:column}
+.site-nav a{display:block;padding:15px 0;border-bottom:1px solid #e9ecf1;text-decoration:none;color:#172646}
+.nav-title{display:block;font-family:Georgia,serif;font-size:17px;font-weight:bold;line-height:1.4;letter-spacing:.3px}
+.nav-subtitle{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:#68748a}
+.site-nav a:hover{color:#637da5}
+.main-content{flex:1;min-width:0;box-sizing:border-box;padding:40px 24px;text-align:center}
+.mobile-header{display:none}
+@media(max-width:768px){.site-layout{display:block}.sidebar{display:none}.mobile-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #e2e6ed;position:relative;background:white;text-align:left}.mobile-header .site-logo{margin:0;font-size:21px}.mobile-menu summary{list-style:none;cursor:pointer;font-size:28px;color:#172646}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu nav{position:absolute;top:100%;left:0;right:0;z-index:100;background:white;padding:12px 25px 30px;border-bottom:1px solid #e2e6ed;box-shadow:0 8px 15px rgba(0,0,0,.06);max-height:75vh;overflow-y:auto}.mobile-menu .nav-title{font-size:19px}.mobile-menu .nav-subtitle{font-size:12px}.main-content{padding:28px 16px}}
+.equilune-article{max-width:760px;margin:0 auto;color:#172646}
+.equilune-article h1{font-family:Georgia,serif;font-size:36px;margin-bottom:12px;text-align:center}
+.equilune-article .page-subtitle{font-family:Georgia,serif;font-size:22px;font-weight:normal;text-align:center;margin-bottom:100px;color:#68748a}
+.article-body{text-align:left;font-size:16px;line-height:1.9}
+.article-body p{margin:0 0 22px}
+.article-body h2{font-family:Georgia,serif;font-size:28px;margin:55px 0 25px}
+.article-body h3{font-family:Georgia,serif;font-size:22px;margin:45px 0 20px}
+.article-body ul{padding-left:25px;margin-bottom:25px}
+.article-body li{margin-bottom:10px}
+.article-body a{color:#365a8c;text-decoration:underline}
+.article-body hr{border:none;border-top:1px solid #d9dfe8;margin:75px 0}
+@media(max-width:768px){.equilune-article h1{font-size:30px}.equilune-article .page-subtitle{font-size:19px;margin-bottom:75px}.article-body{font-size:15px;line-height:1.85}.article-body h2{font-size:25px}.article-body h3{font-size:21px}}
+/* Shared horizontal header and footer — opt in with these classes */
+.equilune-header,.equilune-footer{text-align:center;padding:24px 16px;color:#172646;font-family:Georgia,serif;background:white}
+.equilune-header{border-bottom:1px solid #e2e6ed}
+.equilune-header .brand,.equilune-footer .brand{letter-spacing:.24em;font-size:20px;text-decoration:none;color:inherit}
+.equilune-header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font:12px/1.7 system-ui,sans-serif;margin-top:16px}
+.equilune-header nav a{color:inherit;text-decoration:none}
+.equilune-header nav a[aria-current]{border-bottom:2px solid #698b7e}
+.equilune-footer{border-top:1px solid #e2e6ed;padding:30px 16px 55px;font-size:16px;line-height:1.8}
+.equilune-footer .brand{margin:8px 0}
