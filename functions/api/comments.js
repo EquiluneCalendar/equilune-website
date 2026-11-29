@@ -20,3 +20,19 @@ export async function onRequestGet(context) {
     );
   }
 }
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
+  if (env.POSTING_ENABLED !== "true") {
+    return Response.json(
+      { error: "Public posting is not yet open." },
+      { status: 403 }
+    );
+  }
+
+  return Response.json(
+    { error: "Posting is under development." },
+    { status: 503 }
+  );
+}
