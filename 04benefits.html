@@ -8,18 +8,10 @@
   <link rel="icon" href="favicon.PNG">
   <link rel="apple-touch-icon" href="apple-touch-icon.PNG">
   <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
   <style>
-    /* Page-only additions; shared layout and typography remain in style.css. */
     .benefits-page .audience-section { margin-top: 38px; }
-    .benefits-page .audience-label {
-      margin: 0 0 13px;
-      color: #64748b;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      line-height: 1.5;
-    }
+    .benefits-page .audience-label { margin: 0 0 13px; color: #64748b; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; line-height: 1.5; }
     .benefits-page .benefits-section { margin-top: 52px; }
     .benefits-page .benefits-section h2 { margin-bottom: 24px; }
     .benefits-page .days-table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: .95em; }
@@ -32,57 +24,19 @@
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="site-logo" href="index.html">EQUILUNE</a>
-    <nav aria-label="Main navigation">
-      <a href="index.html">00 HOME <small>The Equilune Calendar</small></a>
-      <a href="what.html">01 WHAT? <small>The Calendar &amp; Theme Weeks</small></a>
-      <a href="why.html">02 WHY? <small>Why Change the Calendar Now?</small></a>
-      <a href="idea.html">03 THE IDEA <small>Social Defragmentation</small></a>
-      <a href="benefits.html" aria-current="page">04 BENEFITS <small>What Could Improve?</small></a>
-      <a href="modules.html">05 THE MODULES <small>Ideas Beyond the Calendar</small></a>
-      <a href="change.html">06 A DIFFERENT KIND OF CHANGE <small>Re-editing, Not Revolution</small></a>
-      <a href="questions.html">07 OPEN QUESTIONS <small>Challenges to Solve</small></a>
-      <a href="how.html">08 HOW? <small>The Road to 2035</small></a>
-      <a href="qa.html">09 Q&amp;A <small>Practical Questions &amp; Answers</small></a>
-      <a href="join.html">10 JOIN THE CONVERSATION <small>Share Your Thoughts</small></a>
-    </nav>
-  </aside>
-
-  <header class="mobile-header">
-    <a class="site-logo" href="index.html">EQUILUNE</a>
-    <details class="mobile-menu">
-      <summary aria-label="Open navigation menu">☰</summary>
-      <nav aria-label="Mobile navigation">
-        <a href="index.html">00 HOME <small>The Equilune Calendar</small></a>
-        <a href="what.html">01 WHAT? <small>The Calendar &amp; Theme Weeks</small></a>
-        <a href="why.html">02 WHY? <small>Why Change the Calendar Now?</small></a>
-        <a href="idea.html">03 THE IDEA <small>Social Defragmentation</small></a>
-        <a href="benefits.html" aria-current="page">04 BENEFITS <small>What Could Improve?</small></a>
-        <a href="modules.html">05 THE MODULES <small>Ideas Beyond the Calendar</small></a>
-        <a href="change.html">06 A DIFFERENT KIND OF CHANGE <small>Re-editing, Not Revolution</small></a>
-        <a href="questions.html">07 OPEN QUESTIONS <small>Challenges to Solve</small></a>
-        <a href="how.html">08 HOW? <small>The Road to 2035</small></a>
-        <a href="qa.html">09 Q&amp;A <small>Practical Questions &amp; Answers</small></a>
-        <a href="join.html">10 JOIN THE CONVERSATION <small>Share Your Thoughts</small></a>
-      </nav>
-    </details>
-  </header>
-
-  <main class="equilune-article benefits-page">
+  <div data-equilune-header></div>
+  <main class="main-content">
+  <article class="equilune-article benefits-page">
     <h1>04 BENEFITS</h1>
     <p class="page-subtitle">Less Complexity. More Room for Life.</p>
     <div class="article-body">
       <p>What could we expect if the Equilune Calendar were adopted around the world?</p>
-
       <section class="benefits-section">
         <h2>1. A More Predictable Rhythm</h2>
-        <p>For students and people who work on weekdays, Equilune could bring more predictable schedules and more opportunities to plan their time off.</p>
-        <p>Every month would end with a four-day break, combining Saturday, Sunday, and two Neutral Days (N).</p>
-        <p>And at the end of the year, there would be a nine-day break.</p>
-        <p>Instead of having our routines interrupted by public holidays scattered throughout the week or month, we could take a regular break at the end of each month, reset, and begin the next one with a fresh start.</p>
-        <p>Today, the number of days off varies considerably depending on the country, region, and year.</p>
-        <p>Here are some approximate examples of annual weekends and public holidays:</p>
+        <p>For students and people who work on weekdays,<br>Equilune could bring more predictable schedules and more opportunities to plan their time off.</p>
+        <p>Every month would end with a four-day break, combining Saturday, Sunday, and two Neutral Days (N).<br>And at the end of the year, there would be a nine-day break.</p>
+        <p>Instead of having our routines interrupted by public holidays scattered throughout the week or month,<br>we could take a regular break at the end of each month, reset, and begin the next one with a fresh start.</p>
+        <p>Today, the number of days off varies considerably depending on the country, region, and year.<br>Here are some approximate examples of annual weekends and public holidays:</p>
         <table class="days-table"><thead><tr><th>Country</th><th>Approximate Days Off</th></tr></thead><tbody>
           <tr><td>🇩🇪 Germany</td><td>109–113</td></tr>
           <tr><td>🇫🇷 France</td><td>110–113</td></tr>
@@ -94,120 +48,86 @@
           <tr><td>🇯🇵 Japan</td><td>118–120</td></tr>
         </tbody></table>
         <p>Under the Equilune Calendar, Saturdays, Sundays, Neutral Days, and Year-Crossing Days would together provide <strong>125 regularly scheduled days off per year — 126 in leap years</strong>, if all were designated as non-working days.</p>
-        <p>With a four-day break every month, perhaps taking short trips or enjoying a relaxing holiday closer to home would become a new tradition.</p>
-        <p>Compared with a three-day weekend, an extra day could give travelers more flexibility in choosing when to depart and return, potentially helping to spread out travel demand.</p>
+        <p>With a four-day break every month, perhaps taking short trips or enjoying a relaxing holiday closer to home would become a new tradition.<br>Compared with a three-day weekend, an extra day could give travelers more flexibility in choosing when to depart and return, potentially helping to spread out travel demand.</p>
         <p>For restaurants, hotels, and tourism businesses, regular monthly breaks might also make planning easier than relying on holidays that shift from year to year.</p>
       </section>
-
       <section class="benefits-section">
         <h2>2. More Room for Families and Children</h2>
         <div class="audience-section"><p class="audience-label">FOR SCHOOLS</p>
-          <p>For schools, having the same number of regular school days and the same weekday structure every month could make lesson planning dramatically easier.</p>
-          <p>There would be less need to revise schedules each year to accommodate changing weekdays and public holidays.</p>
-          <p>School performances, field trips, and overnight excursions could be scheduled on the same dates year after year.</p>
-          <p>Perhaps the enormous task of rebuilding the annual school calendar could largely disappear.</p>
+          <p>For schools, having the same number of regular school days and the same weekday structure every month could make lesson planning dramatically easier.<br>There would be less need to revise schedules each year to accommodate changing weekdays and public holidays.</p>
+          <p>School performances, field trips, and overnight excursions could be scheduled on the same dates year after year.<br>Perhaps the enormous task of rebuilding the annual school calendar could largely disappear.</p>
         </div>
         <div class="audience-section"><p class="audience-label">FOR PARENTS</p>
-          <p>And when school schedules become predictable, family schedules become easier to manage, too.</p>
-          <p>As long as children attend the same school, the combination of dates, weekdays, and regular breaks could remain consistent from one year to the next.</p>
-          <p>Think about extracurricular activities paid for through monthly fees.</p>
-          <p>What happens when a lesson falls on a public holiday?</p>
-          <p>And what happens when there are five Mondays in a month? Is the fifth Monday included?</p>
+          <p>And when school schedules become predictable, family schedules become easier to manage, too.<br>As long as children attend the same school, the combination of dates, weekdays, and regular breaks could remain consistent from one year to the next.</p>
+          <p>Think about extracurricular activities paid for through monthly fees.<br>What happens when a lesson falls on a public holiday?<br>And what happens when there are five Mondays in a month? Is the fifth Monday included?</p>
           <p>A calendar with the same structure every month could greatly reduce these awkward exceptions.</p>
         </div>
         <div class="audience-section"><p class="audience-label">FOR CHILDREN</p>
-          <p>Now, think about your own children.</p>
-          <p>What do they do every week?</p>
-          <p>A child who has soccer practice after school or on weekends may have very little time left for family or other friends.</p>
-          <p>They might even become reluctant to go to church because their weekends are already so busy.</p>
+          <p>Now, think about your own children.<br>What do they do every week?</p>
+          <p>A child who has soccer practice after school or on weekends may have very little time left for family or other friends.<br>They might even become reluctant to go to church because their weekends are already so busy.</p>
           <p>This is where Neutral Days could make a difference.</p>
-          <p><strong>Neutral Days could become days without the usual weekly commitments.</strong></p>
-          <p>Because they fall outside the regular seven-day week, they could offer children time away from recurring lessons, practices, and activities.</p>
-          <p>For families with several children, where siblings often compete for their parents' limited time and attention, Neutral Days could create a little more breathing room.</p>
-          <p>Of course, some organizers might choose to hold extra lessons or special events on Neutral Days.</p>
-          <p>But how you use this additional space outside the ordinary weekly routine would be entirely up to you.</p>
+          <p><strong>Neutral Days could become days without the usual weekly commitments.</strong><br>Because they fall outside the regular seven-day week, they could offer children time away from recurring lessons, practices, and activities.</p>
+          <p>For families with several children, where siblings often compete for their parents' limited time and attention,<br>Neutral Days could create a little more breathing room.</p>
+          <p>Of course, some organizers might choose to hold extra lessons or special events on Neutral Days.<br>But how you use this additional space outside the ordinary weekly routine would be entirely up to you.</p>
         </div>
       </section>
-
       <section class="benefits-section">
         <h2>3. Less Calendar Administration</h2>
         <div class="audience-section"><p class="audience-label">FOR BUSINESSES</p>
-          <p>Monthly and annual tasks could become dramatically more regular.</p>
-          <p>Paydays could fall on the same date every month.</p>
-          <p>Payment deadlines could be fixed, too.</p>
+          <p>Monthly and annual tasks could become dramatically more regular.<br>Paydays could fall on the same date every month.<br>Payment deadlines could be fixed, too.</p>
           <p>And perhaps we could finally stop feeling frustrated when a month has fewer working days, but our subscription fees stay exactly the same.</p>
           <p>Here's one possible arrangement:</p>
-          <p><strong>Pay salaries on the 22nd. Set payment deadlines on the 25th.</strong></p>
-          <p>Even if a payment fails on the 25th, there would still be time to complete it on the 26th, without crossing into the next month.</p>
+          <p><strong>Pay salaries on the 22nd. Set payment deadlines on the 25th.</strong><br>Even if a payment fails on the 25th, there would still be time to complete it on the 26th, without crossing into the next month.</p>
           <p>We might no longer need to pay attention to notes such as:</p>
           <p>“Payment due at the end of the month, or on the preceding business day if the date falls on a holiday.”</p>
           <p>We could simply specify the date.</p>
-          <p>As we'll explore further in <a href="modules.html"><strong>05 THE MODULES</strong></a>, part-time work schedules and shift management could also become dramatically easier.</p>
+          <p>As we'll explore further in <a href="05modules.html"><strong>05 THE MODULES</strong></a>, part-time work schedules and shift management could also become dramatically easier.</p>
         </div>
         <div class="audience-section"><p class="audience-label">FOR AUTOMATION</p>
-          <p>Do you use AI or automated systems at work?</p>
-          <p>If dates and regular business days followed the same pattern every month, the date-handling logic behind recurring automation could become much simpler.</p>
+          <p>Do you use AI or automated systems at work?<br>If dates and regular business days followed the same pattern every month, the date-handling logic behind recurring automation could become much simpler.</p>
         </div>
         <div class="audience-section"><p class="audience-label">FOR ENGINEERS</p>
-          <p>And there might be good news for engineers, too.</p>
-          <p>Under Equilune, every month would end with the same combination of a weekend and Neutral Days.</p>
-          <p>Imagine having a predictable buffer between the end of one month's regular operations and the beginning of the next.</p>
-          <p>If a system became stuck during month-end processing, that regularly scheduled interval could provide valuable time for troubleshooting, maintenance, or recovery before the next month begins.</p>
+          <p>And there might be good news for engineers, too.<br>Under Equilune, every month would end with the same combination of a weekend and Neutral Days.</p>
+          <p>Imagine having a predictable buffer between the end of one month's regular operations and the beginning of the next.<br>If a system became stuck during month-end processing, that regularly scheduled interval could provide valuable time for troubleshooting, maintenance, or recovery before the next month begins.</p>
           <p><strong>What if we could build breathing room directly into the calendar itself?</strong></p>
         </div>
       </section>
-
       <section class="benefits-section">
         <h2>4. Clearer Data, Easier Comparisons</h2>
         <div class="audience-section"><p class="audience-label">FOR DATA &amp; PLANNING</p>
           <p>Until now, forecasting sales, calculating expenses, and working out interest have required careful attention to differences in business days, public holidays, and the number of days in each month.</p>
-          <p>The Equilune Calendar would give every month the same basic structure: 30 days, including 20 regular weekdays.</p>
-          <p>This could make forecasting simpler and comparisons more consistent.</p>
-          <p>The Year-Crossing Days (X) at the end of December could be treated separately for statistical purposes.</p>
-          <p>That would give us:</p>
+          <p>The Equilune Calendar would give every month the same basic structure: 30 days, including 20 regular weekdays.<br>This could make forecasting simpler and comparisons more consistent.</p>
+          <p>The Year-Crossing Days (X) at the end of December could be treated separately for statistical purposes.<br>That would give us:</p>
           <p><strong>12 months × 30 days, plus a separate year-end period.</strong></p>
-          <p>With twelve equally structured months, budgets, actual results, and statistical data could become easier to calculate, compare, and verify.</p>
-          <p>Fewer calendar-related adjustments could also mean fewer opportunities for mistakes.</p>
+          <p>With twelve equally structured months, budgets, actual results, and statistical data could become easier to calculate, compare, and verify.<br>Fewer calendar-related adjustments could also mean fewer opportunities for mistakes.</p>
         </div>
         <div class="audience-section"><p class="audience-label">FOR FINANCE</p>
-          <p>What about interest calculations?</p>
-          <p>Under Equilune, every month would contain exactly 30 days.</p>
-          <p>Daily interest calculations and interest calculations spanning several months could become much easier to manage.</p>
-          <p>But what happens to interest during the Year-Crossing Days?</p>
-          <p>That could become a new area for negotiation and innovation.</p>
-          <p>Perhaps financial institutions could waive interest during X.</p>
-          <p>Perhaps special conditions could apply.</p>
-          <p>Or perhaps entirely new financial products and services could emerge.</p>
+          <p>What about interest calculations?<br>Under Equilune, every month would contain exactly 30 days.<br>Daily interest calculations and interest calculations spanning several months could become much easier to manage.</p>
+          <p>But what happens to interest during the Year-Crossing Days?<br>That could become a new area for negotiation and innovation.</p>
+          <p>Perhaps financial institutions could waive interest during X.<br>Perhaps special conditions could apply.<br>Or perhaps entirely new financial products and services could emerge.</p>
           <p><strong>A different calendar could open the door to new business opportunities.</strong></p>
         </div>
       </section>
-
       <section class="benefits-section">
         <h2>5. Simpler Systems, New Possibilities</h2>
-        <p>Introducing the Equilune Calendar would require major changes to date-handling systems.</p>
-        <p>And because calendars are deeply embedded in the foundations of business and technology, making those changes would be extraordinarily difficult.</p>
-        <p>It could even cause significant disruption across society.</p>
+        <p>Introducing the Equilune Calendar would require major changes to date-handling systems.<br>And because calendars are deeply embedded in the foundations of business and technology, making those changes would be extraordinarily difficult.<br>It could even cause significant disruption across society.</p>
         <p>But there is another question worth asking.</p>
         <p><strong>How long should we continue extending and patching the complex systems we have inherited?</strong></p>
         <p>Some of today's legacy systems have become so tangled through decades of modifications that they are sometimes described as “spaghetti code.”</p>
         <p>And now, we find ourselves at an extraordinary point in time.</p>
-        <p>AI is becoming capable of reading, analyzing, and reviewing enormous amounts of code at remarkable speed.</p>
-        <p>At the same time, many of the engineers who designed, developed, and maintained earlier generations of systems are still here, with knowledge and experience that cannot simply be recovered from the code itself.</p>
-        <p><strong>We have AI's growing capabilities on one side, and the living knowledge of experienced engineers on the other.</strong></p>
-        <p>Could this be a rare opportunity to bring the two together?</p>
-        <p>By 2035, demographic changes and generational transitions will have reshaped many societies and workplaces.</p>
-        <p>Before the engineers who understand our legacy systems retire, perhaps we should listen to their stories, preserve their knowledge, and work alongside AI to redesign what comes next.</p>
-        <p>Where appropriate, we might even consider rebuilding systems from the ground up.</p>
+        <p>AI is becoming capable of reading, analyzing, and reviewing enormous amounts of code at remarkable speed.<br>At the same time, many of the engineers who designed, developed, and maintained earlier generations of systems are still here, with knowledge and experience that cannot simply be recovered from the code itself.</p>
+        <p><strong>We have AI's growing capabilities on one side, and the living knowledge of experienced engineers on the other.</strong><br>Could this be a rare opportunity to bring the two together?</p>
+        <p>By 2035, demographic changes and generational transitions will have reshaped many societies and workplaces.<br>Before the engineers who understand our legacy systems retire, perhaps we should listen to their stories, preserve their knowledge, and work alongside AI to redesign what comes next.<br>Where appropriate, we might even consider rebuilding systems from the ground up.</p>
         <p>The window of opportunity to make that choice may be narrower than we think.</p>
       </section>
-
       <div class="closing-thought">
         <p><strong>A new calendar is not simply a proposal to change dates.</strong></p>
         <p><strong>It is also a question: Could we redesign the systems we have come to take for granted?</strong></p>
       </div>
-      <p>And beyond the possibilities described here, there are still problems to solve, questions to discuss, and many more ideas to explore.</p>
-      <p>Please take a look at the other pages through the menu.</p>
+      <p>And beyond the possibilities described here, there are still problems to solve, questions to discuss, and many more ideas to explore.<br>Please take a look at the other pages through the menu.</p>
     </div>
+  </article>
   </main>
+  <div data-equilune-footer></div>
 </body>
 </html>
