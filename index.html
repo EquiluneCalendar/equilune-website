@@ -9,9 +9,31 @@
   <link rel="shortcut icon" href="/favicon.PNG?v=3">
   <link rel="stylesheet" href="style.css">
   <script src="common.js" defer></script>
+<style>
+.proposal-jump{text-align:center;font-size:13px;margin:12px 16px 0;}
+.proposal-jump a{color:#365a8c;text-underline-offset:3px;}
+.proposal-downloads{box-sizing:border-box;max-width:760px;margin:60px auto 40px;padding:28px clamp(14px,4vw,36px);background:#f8f8f3;border-radius:8px;color:#172646;scroll-margin-top:100px;}
+.proposal-downloads h2{font:normal 28px Georgia,serif;margin:0 0 12px;}
+.proposal-grid{margin:24px 0 16px;}
+.proposal-item{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);align-items:center;gap:clamp(12px,4vw,28px);padding:30px 0;border-top:1px solid #d0d2cc;text-align:left;}
+.proposal-cover{box-sizing:border-box;aspect-ratio:210/297;background:#fffefa;border:1px solid #c5c2b9;padding:5%;display:flex;}
+.proposal-cover-inner{border:1px solid #b7a481;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:5%;box-sizing:border-box;font-family:Georgia,serif;gap:3px;}
+.proposal-cover-brand{font-size:clamp(6px,1.7vw,12px);letter-spacing:.18em;}
+.proposal-cover-title{font-size:clamp(8px,2.4vw,17px);line-height:1.2;}
+.proposal-cover-kind{font-size:clamp(6px,1.6vw,11px);}
+.proposal-cover-mark{display:grid;place-items:center;border:1px solid #b7a481;border-radius:50%;width:35%;aspect-ratio:1;color:#a28d67;font-size:clamp(12px,3vw,24px);}
+.proposal-cover-motto{font-size:clamp(5px,1.15vw,9px);}
+.proposal-item h3{font:600 clamp(17px,3.8vw,25px)/1.25 Arial,sans-serif;margin:0 0 10px;color:#172646;}
+.proposal-item p{font-size:clamp(13px,3vw,17px);line-height:1.45;margin:0 0 10px;color:#68748a;}
+.proposal-item .proposal-meta{color:#666;font-size:13px;}
+.proposal-item a{display:block;text-align:center;border:1px solid #172646;border-radius:7px;padding:10px 5px;color:#172646;text-decoration:none;font-size:clamp(13px,3vw,17px);}
+.proposal-item a:hover,.proposal-item a:focus-visible{background:#e9edf4;}
+.proposal-downloads .proposal-note{font-size:14px;color:#666;margin:0;}
+</style>
 </head>
 <body>
 <div data-equilune-header></div>
+<p class="proposal-jump"><a href="#proposal-documents">Printable Proposal &amp; Documents ↓</a></p>
 <main class="main-content">
 <h1>The Equilune Calendar</h1>
 <p>Two Ideas, One Calendar.<br>
@@ -49,8 +71,8 @@ how we spend our time<br>
 and how we pass on our cultures.<br>
 <br><br>
 <br><br><br>
-<a href="https://raw.githubusercontent.com/EquiluneCalendaqr/equilune-website/refs/heads/main/annual-equilune-calendar-basic-v2.PNG" target="_blank">
-  <img src="https://raw.githubusercontent.com/EquiluneCalendaqr/equilune-website/refs/heads/main/annual-equilune-calendar-basic-v2.PNG" alt="Annual Equilune Calendar - Basic Version">
+<a href="annual-equilune-calendar-basic-v2.PNG" target="_blank">
+  <img src="annual-equilune-calendar-basic-v2.PNG" alt="Annual Equilune Calendar - Basic Version">
 </a>
 <p>
 <br><br><br>
@@ -65,6 +87,16 @@ How interest rates and statistics work?<br>
 Explore each topic in the menu to learn more.<br>
 <br><br><br>
 </p>
+<section id="proposal-documents" class="proposal-downloads" aria-labelledby="proposal-heading">
+<h2 id="proposal-heading">The Proposal</h2>
+<p>From an idea to a conversation.</p>
+<div class="proposal-grid">
+<article class="proposal-item"><div class="proposal-cover" aria-hidden="true"><div class="proposal-cover-inner"><span class="proposal-cover-brand">EQUILUNE</span><span class="proposal-cover-title">The Equilune<br>Calendar</span><span class="proposal-cover-kind">Executive Summary</span><span class="proposal-cover-mark">✧</span><span class="proposal-cover-motto">Two Ideas. One Calendar.</span></div></div><div><h3>Executive Summary</h3><p>The essential ideas at a glance.</p><p class="proposal-meta">A4 · PDF</p><a href="documents/equilune-executive-summary.pdf" download aria-label="Download Executive Summary PDF">↓ &nbsp; Download PDF</a></div></article>
+<article class="proposal-item"><div class="proposal-cover" aria-hidden="true"><div class="proposal-cover-inner"><span class="proposal-cover-brand">EQUILUNE</span><span class="proposal-cover-title">The Equilune<br>Calendar</span><span class="proposal-cover-kind">A White Paper</span><span class="proposal-cover-mark">✧</span><span class="proposal-cover-motto">Two Ideas. One Calendar.</span></div></div><div><h3>White Paper</h3><p>A formal proposal for policymakers, researchers and business leaders.</p><p class="proposal-meta">A4 · PDF</p><a href="documents/equilune-white-paper.pdf" download aria-label="Download White Paper PDF">↓ &nbsp; Download PDF</a></div></article>
+<article class="proposal-item"><div class="proposal-cover" aria-hidden="true"><div class="proposal-cover-inner"><span class="proposal-cover-brand">EQUILUNE</span><span class="proposal-cover-title">The Equilune<br>Calendar</span><span class="proposal-cover-kind">An Open Letter</span><span class="proposal-cover-mark">✧</span><span class="proposal-cover-motto">Two Ideas. One Calendar.</span></div></div><div><h3>An Open Letter</h3><p>An invitation to reconsider the way we organise our shared time.</p><p class="proposal-meta">A4 · PDF</p><a href="documents/equilune-open-letter.pdf" download aria-label="Download An Open Letter PDF">↓ &nbsp; Download PDF</a></div></article>
+</div>
+<p class="proposal-note">Free to read, print and share.</p>
+</section>
 </main>
 <div data-equilune-footer></div>
 </body>
