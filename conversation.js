@@ -1,3 +1,4 @@
+
 "use strict";
 
 const timeline = document.getElementById('timeline');
@@ -6,58 +7,14 @@ const input = document.getElementById('comment');
 const counter = document.getElementById('counter');
 const button = form.querySelector('button[type="submit"]');
 const status = document.getElementById('post-status');
-const widget = form.querySelector('.cf-turnstile');
-
-const testMode = new URLSearchParams(
-  window.location.search
-).get('test') === '1';
 
 let busy = false;
-let testKey = '';
 
 function element(tag, className, text) {
   const el = document.createElement(tag);
   el.className = className;
   el.textContent = text;
   return el;
-}
-
-if (testMode) {
-  const panel = document.createElement('div');
-  panel.style.margin = '16px 0';
-
-  const label = element(
-    'label', '', 'Administrator test key'
-  );
-
-  label.htmlFor = 'posting-test-key';
-
-  const keyInput = document.createElement('input');
-  keyInput.type = 'password';
-  keyInput.id = 'posting-test-key';
-  keyInput.autocomplete = 'off';
-  keyInput.maxLength = 512;
-  keyInput.style.width = '100%';
-  keyInput.style.boxSizing = 'border-box';
-  keyInput.style.padding = '10px';
-  keyInput.style.marginTop = '8px';
-
-  keyInput.addEventListener('input', () => {
-    testKey = keyInput.value;
-    refresh();
-  });
-
-  panel.append(
-    label,
-    keyInput,
-    element(
-      'p',
-      'preview-note',
-      'Administrator testing mode'
-    )
-  );
-
-  form.prepend(panel);
 }
 
 async function loadComments() {
@@ -82,9 +39,9 @@ async function loadComments() {
       ...(ordered[0]?.body || '').matchAll(/#(\d+)\b/g)
     ]
       .map(m => Number(m[1]))
-      .find(id => ordered.some(
-        (c, i) => i > 0 && c.id === id
-      ));
+      .find(id =>
+        ordered.some((c, i) => i > 0 && c.id === id)
+      );
 
     const position = ordered.findIndex(
       (c, i) => i > 0 && c.id === reference
@@ -99,25 +56,27 @@ async function loadComments() {
     timeline.textContent = '';
 
     if (!ordered.length) {
-      timeline.append(element(
-        'p', 'preview-note', 'No comments yet.'
-      ));
+      timeline.append(
+        element('p', 'preview-note', 'No comments yet.')
+      );
     }
 
     for (const c of ordered) {
       const bubble = element('article', 'speech', '');
       const meta = element('div', 'comment-meta', '');
 
-      meta.append(element(
-        'span',
-        'comment-number',
-        `#${String(c.id).padStart(3, '0')}`
-      ));
+      meta.append(
+        element(
+          'span',
+          'comment-number',
+          `#${String(c.id).padStart(3, '0')}`
+        )
+      );
 
       if (c.id === reference) {
-        meta.append(element(
-          'span', '', 'Referenced above'
-        ));
+        meta.append(
+          element('span', '', 'Referenced above')
+        );
       }
 
       const date = new Date(
@@ -155,19 +114,16 @@ function token() {
 }
 
 function refresh() {
-  counter.textContent =
-    `${input.value.length} / 1000`;
+  counter.textContent = `${input.value.length} / 1000`;
 
   button.disabled =
     busy ||
     !input.value.trim() ||
     input.value.length > 1000 ||
-    !token() ||
-    (testMode && !testKey);
+    !token();
 }
 
 input.addEventListener('input', refresh);
-
 setInterval(refresh, 500);
 
 form.addEventListener('submit', async event => {
@@ -177,28 +133,21 @@ form.addEventListener('submit', async event => {
     busy ||
     !input.value.trim() ||
     !token() ||
-    input.value.length > 1000 ||
-    (testMode && !testKey)
+    input.value.length > 1000
   ) return;
 
   busy = true;
   refresh();
+
   input.readOnly = true;
-
   status.textContent = 'Submitting...';
-
-  const headers = {
-    'Content-Type': 'application/json'
-  };
-
-  if (testMode) {
-    headers['X-Posting-Test-Key'] = testKey;
-  }
 
   try {
     const response = await fetch('/api/comments', {
       method: 'POST',
-      headers,
+      headers: {
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify({
         body: input.value,
         token: token()
@@ -212,6 +161,7 @@ form.addEventListener('submit', async event => {
         typeof result.error === 'string'
           ? result.error
           : 'Unable to post comment.';
+
       return;
     }
 
@@ -228,7 +178,7 @@ form.addEventListener('submit', async event => {
 
   } finally {
     try {
-      window.turnstile?.reset(widget);
+      window.turnstile?.reset();
     } catch {}
 
     busy = false;
