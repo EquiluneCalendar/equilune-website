@@ -1,3 +1,4 @@
+
 function reply(data, status = 200) {
   return Response.json(data, {
     status,
@@ -9,19 +10,19 @@ function reply(data, status = 200) {
 
 export async function onRequestGet({ env }) {
   try {
-    const { results } = await env.DB.prepare(
-      `SELECT id, body, created_at
-       FROM comments
-       WHERE visible = 1
-       ORDER BY id DESC
-       LIMIT 100`
-    ).all();
+    const { results } = await env.DB.prepare(`
+      SELECT id, body, created_at
+      FROM comments
+      WHERE visible = 1
+      ORDER BY id DESC
+      LIMIT 100
+    `).all();
 
     return reply(results);
   } catch {
-    return reply(
-      { error: "Unable to load comments." }, 500
-    );
+    return reply({
+      error: "Unable to load comments."
+    }, 500);
   }
 }
 
@@ -37,7 +38,9 @@ async function hashIP(ip, secret) {
   );
 
   const signature = await crypto.subtle.sign(
-    "HMAC", key, encoder.encode(ip)
+    "HMAC",
+    key,
+    encoder.encode(ip)
   );
 
   return Array.from(new Uint8Array(signature))
@@ -45,41 +48,8 @@ async function hashIP(ip, secret) {
     .join("");
 }
 
-async function verifyTestKey(request, env) {
-  const expected = env.POSTING_TEST_SECRET;
-  const supplied = request.headers.get(
-    "X-Posting-Test-Key"
-  );
-
-  if (!expected || expected.length < 32 ||
-      !supplied || supplied.length > 512) {
-    return false;
-  }
-
-  const encoder = new TextEncoder();
-
-  const a = new Uint8Array(
-    await crypto.subtle.digest(
-      "SHA-256", encoder.encode(expected)
-    )
-  );
-
-  const b = new Uint8Array(
-    await crypto.subtle.digest(
-      "SHA-256", encoder.encode(supplied)
-    )
-  );
-
-  let difference = 0;
-
-  for (let i = 0; i < a.length; i++) {
-    difference |= a[i] ^ b[i];
-  }
-
-  return difference === 0;
-}
-
 export async function onRequestPost({ request, env }) {
+
   if (
     request.headers.get("Origin") !==
     "https://equilune-website.pages.dev"
@@ -90,23 +60,17 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (env.POSTING_ENABLED !== "true") {
-    const allowed = await verifyTestKey(request, env);
-
-    if (!allowed) {
-      return reply({
-        error: "Public posting is not yet open."
-      }, 403);
-    }
+    return reply({
+      error: "Public posting is not yet open."
+    }, 403);
   }
 
-  return saveComment(request, env);
-}
-
-async function saveComment(request, env) {
   try {
-    if (!env.IP_HASH_SECRET ||
-        env.IP_HASH_SECRET.length < 32 ||
-        !env.TURNSTILE_SECRET) {
+    if (
+      !env.IP_HASH_SECRET ||
+      env.IP_HASH_SECRET.length < 20 ||
+      !env.TURNSTILE_SECRET
+    ) {
       return reply({
         error: "Service unavailable."
       }, 503);
@@ -120,8 +84,10 @@ async function saveComment(request, env) {
       }, 403);
     }
 
-    if (!request.headers.get("Content-Type")
-      ?.includes("application/json")) {
+    if (
+      !request.headers.get("Content-Type")
+        ?.includes("application/json")
+    ) {
       return reply({
         error: "Invalid request format."
       }, 415);
@@ -173,7 +139,7 @@ async function saveComment(request, env) {
       ? data.body.trim()
       : "";
 
-    if (!body || Array.from(body).length > 1000) {
+    if (!body || body.length > 1000) {
       return reply({
         error: "Please enter 1 to 1000 characters."
       }, 400);
@@ -181,8 +147,11 @@ async function saveComment(request, env) {
 
     const token = data?.token;
 
-    if (typeof token !== "string" ||
-        !token || token.length > 2048) {
+    if (
+      typeof token !== "string" ||
+      !token ||
+      token.length > 2048
+    ) {
       return reply({
         error: "Security verification required."
       }, 403);
@@ -205,16 +174,19 @@ async function saveComment(request, env) {
 
     const check = await verification.json();
 
-    if (!verification.ok ||
-        check.success !== true ||
-        check.hostname !== "equilune-website.pages.dev" ||
-        check.action !== "comment") {
+    if (
+      !verification.ok ||
+      check.success !== true ||
+      check.hostname !== "equilune-website.pages.dev" ||
+      check.action !== "comment"
+    ) {
       return reply({
         error: "Security verification failed."
       }, 403);
     }
 
-    const normalized = body.normalize("NFKC")
+    const normalized = body
+      .normalize("NFKC")
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
       .toLowerCase();
 
@@ -232,8 +204,10 @@ async function saveComment(request, env) {
     ).all();
 
     const forbidden = banned.some(row => {
-      const word = row.word.normalize("NFKC")
-        .trim().toLowerCase();
+      const word = row.word
+        .normalize("NFKC")
+        .trim()
+        .toLowerCase();
 
       return word && normalized.includes(word);
     });
@@ -244,10 +218,7 @@ async function saveComment(request, env) {
       }, 400);
     }
 
-    const ipHash = await hashIP(
-      ip, env.IP_HASH_SECRET
-    );
-
+    const ipHash = await hashIP(ip, env.IP_HASH_SECRET);
     const now = Math.floor(Date.now() / 1000);
 
     const results = await env.DB.batch([
@@ -255,15 +226,15 @@ async function saveComment(request, env) {
         "DELETE FROM rate_limits WHERE posted_at <= ?"
       ).bind(now - 86400),
 
-      env.DB.prepare(
-        `INSERT INTO rate_limits (ip_hash, posted_at)
-         VALUES (?, ?)`
-      ).bind(ipHash, now),
+      env.DB.prepare(`
+        INSERT INTO rate_limits (ip_hash, posted_at)
+        VALUES (?, ?)
+      `).bind(ipHash, now),
 
-      env.DB.prepare(
-        `INSERT INTO comments (body, visible)
-         VALUES (?, 1)`
-      ).bind(body)
+      env.DB.prepare(`
+        INSERT INTO comments (body, visible)
+        VALUES (?, 1)
+      `).bind(body)
     ]);
 
     return reply({
