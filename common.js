@@ -10,7 +10,16 @@
     ["07questions.html", "Questions", "07 OPEN QUESTIONS", "Challenges to Solve"],
     ["08how.html", "How", "08 HOW?", "The Road to 2035"],
     ["09qa.html", "Q&A", "09 Q&A", "Practical Questions & Answers"],
-    ["10join.html", "Join", "10 JOIN THE CONVERSATION", "Share Your Thoughts"]
+    ["10join.html", "Join", "10 JOIN THE CONVERSATION", "Share Your Thoughts"],
+    ["11responses.html", "Responses", "11 RESPONSES", "Answers to Your Comments"],
+    ["12next.html", "Next", "12 NEXT", "Beyond These Eleven Pages"]
+  ];
+
+  const specialPages = [
+    ["", "Employee Simulator"],
+    ["", "Manager Simulator"],
+    ["", "New Employment Models"],
+    ["", "EQUILUNE Calendar & Watch"]
   ];
 
   const desktop = pages.map(p =>
@@ -24,6 +33,16 @@
     </a>`
   ).join("");
 
+  const special = specialPages.map(p =>
+    p[0]
+      ? `<a href="${p[0]}">
+          <span class="nav-title">✧ ${p[1]}</span>
+        </a>`
+      : `<div style="padding:10px 0;color:#172646;">
+          <span class="nav-title">✧ ${p[1]}</span>
+        </div>`
+  ).join("");
+
   const header = `
     <header class="equilune-header">
       <a class="brand" href="index.html">EQUILUNE</a>
@@ -34,6 +53,8 @@
         <summary aria-label="Navigation menu">☰</summary>
         <nav aria-label="Mobile navigation">
           ${mobile}
+          <hr style="border:0;border-top:1px solid #d5d9df;margin:16px 0;">
+          ${special}
         </nav>
       </details>
     </header>`;
