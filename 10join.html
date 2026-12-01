@@ -9,43 +9,21 @@
 <link rel="shortcut icon" href="/favicon.PNG?v=3">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="conversation.css">
+<script src="common.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="conversation.js" defer></script>
 </head>
 <body>
-<div class="site-layout">
-<aside class="sidebar"><a href="index.html" class="site-logo">EQUILUNE</a><nav class="site-nav" aria-label="Main navigation">
-<a href="index.html"><span class="nav-title">00 HOME</span><span class="nav-subtitle">The Equilune Calendar</span></a>
-<a href="01what.html"><span class="nav-title">01 WHAT?</span><span class="nav-subtitle">The Calendar &amp; Theme Weeks</span></a>
-<a href="02why.html"><span class="nav-title">02 WHY?</span><span class="nav-subtitle">Why Change the Calendar Now?</span></a>
-<a href="03the-idea.html"><span class="nav-title">03 THE IDEA</span><span class="nav-subtitle">Social Defragmentation</span></a>
-<a href="04benefits.html"><span class="nav-title">04 BENEFITS</span><span class="nav-subtitle">What Could Improve?</span></a>
-<a href="05modules.html"><span class="nav-title">05 THE MODULES</span><span class="nav-subtitle">Ideas Beyond the Calendar</span></a>
-<a href="06change.html"><span class="nav-title">06 A DIFFERENT KIND OF CHANGE</span><span class="nav-subtitle">Re-editing, Not Revolution</span></a>
-<a href="07questions.html"><span class="nav-title">07 OPEN QUESTIONS</span><span class="nav-subtitle">Challenges to Solve</span></a>
-<a href="08how.html"><span class="nav-title">08 HOW?</span><span class="nav-subtitle">The Road to 2035</span></a>
-<a href="09qa.html"><span class="nav-title">09 Q&amp;A</span><span class="nav-subtitle">Practical Questions &amp; Answers</span></a>
-<a href="10join.html" aria-current="page"><span class="nav-title">10 JOIN THE CONVERSATION</span><span class="nav-subtitle">Share Your Thoughts</span></a>
-</nav></aside>
-<header class="mobile-header"><a href="index.html" class="site-logo">EQUILUNE</a><details class="mobile-menu"><summary aria-label="Open navigation menu">☰</summary><nav class="site-nav" aria-label="Mobile navigation">
-<a href="index.html"><span class="nav-title">00 HOME</span><span class="nav-subtitle">The Equilune Calendar</span></a>
-<a href="01what.html"><span class="nav-title">01 WHAT?</span><span class="nav-subtitle">The Calendar &amp; Theme Weeks</span></a>
-<a href="02why.html"><span class="nav-title">02 WHY?</span><span class="nav-subtitle">Why Change the Calendar Now?</span></a>
-<a href="03the-idea.html"><span class="nav-title">03 THE IDEA</span><span class="nav-subtitle">Social Defragmentation</span></a>
-<a href="04benefits.html"><span class="nav-title">04 BENEFITS</span><span class="nav-subtitle">What Could Improve?</span></a>
-<a href="05modules.html"><span class="nav-title">05 THE MODULES</span><span class="nav-subtitle">Ideas Beyond the Calendar</span></a>
-<a href="06change.html"><span class="nav-title">06 A DIFFERENT KIND OF CHANGE</span><span class="nav-subtitle">Re-editing, Not Revolution</span></a>
-<a href="07questions.html"><span class="nav-title">07 OPEN QUESTIONS</span><span class="nav-subtitle">Challenges to Solve</span></a>
-<a href="08how.html"><span class="nav-title">08 HOW?</span><span class="nav-subtitle">The Road to 2035</span></a>
-<a href="09qa.html"><span class="nav-title">09 Q&amp;A</span><span class="nav-subtitle">Practical Questions &amp; Answers</span></a>
-<a href="10join.html" aria-current="page"><span class="nav-title">10 JOIN THE CONVERSATION</span><span class="nav-subtitle">Share Your Thoughts</span></a>
-</nav></details></header>
+<div data-equilune-header></div>
 <main class="main-content"><article class="equilune-article conversation"><h1>10 JOIN THE CONVERSATION</h1><p class="page-subtitle">Share Your Thoughts</p>
-<section class="conversation-intro"><p>What do you think about the Equilune Calendar?<br>Share your ideas, questions, and perspectives.</p><p>Two comments per 24 hours per IP address.<br>Use # followed by a comment number to refer to it.<br>Links, code, abusive content and impersonation are not permitted.</p><p>Official responses from the author will be published on page 11 — RESPONSES (forthcoming), rather than in this comment section.</p></section>
+<section class="conversation-intro"><p>What do you think about the Equilune Calendar?<br>Share your ideas, questions, and perspectives.</p><p>Two comments per 24 hours per IP address.<br>Use # followed by a comment number to refer to it.<br>Links, code, abusive content and impersonation are not permitted.</p><p>Official responses from the author will be published on <a href="11responses.html">page 11 — RESPONSES</a>, rather than in this comment section.</p></section>
 <hr><section aria-labelledby="timeline-title"><div class="conversation-heading"><h2 id="timeline-title">THE CONVERSATION</h2><span>Newest first</span></div><div id="timeline"></div><noscript>JavaScript is required to display the conversation.</noscript></section><hr>
 <section aria-labelledby="your-voice"><div class="conversation-heading"><h2 id="your-voice">YOUR VOICE</h2></div><form id="comment-form"><div class="speech compose"><label class="sr-only" for="comment">Your comment</label><textarea id="comment" maxlength="1000" rows="5" placeholder="Share your thoughts here..."></textarea><div class="counter" id="counter">0 / 1000</div></div>
 <div class="preview-note" style="text-align:left; font-size:0.875rem; line-height:1.6; margin:16px 0; color:#526078;"><strong>A Small Note on Privacy</strong><br>Comments are publicly visible. To prevent spam and limit posting frequency, your IP address is processed and stored in hashed form by the comment system. No name or email address is required. Please do not include personal information in your comments.</div>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYvh0_K78j9LOey" data-action="comment" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div>
 <div class="post-row"><button type="submit" disabled>Post comment</button></div>
 <p id="post-status" role="status" aria-live="polite"></p>
-</form><p class="conversation-motto">Be thoughtful. Be respectful. Be curious.</p></section></article></main></div></body></html>
+</form><p class="conversation-motto">Be thoughtful. Be respectful. Be curious.</p></section></article></main>
+<div data-equilune-footer></div>
+</body>
+</html>
