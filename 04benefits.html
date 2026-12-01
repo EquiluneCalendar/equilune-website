@@ -21,6 +21,19 @@
     .benefits-page .closing-thought { margin-top: 54px; padding-top: 26px; border-top: 1px solid #e4e8ef; }
     .benefits-page .closing-thought p { font-weight: 600; }
     .benefits-page a { color: #172646; text-underline-offset: 3px; }
+
+    .benefits-page .closing-comparison { box-sizing:border-box; margin:24px 0; padding:clamp(12px,3vw,24px); border:1px solid #e4e8ef; border-radius:8px; color:#172646; background:#fff; }
+    .benefits-page .closing-title { font-family:Georgia,serif; font-size:1.05em; text-align:center; margin:0 0 12px; }
+    .benefits-page .closing-second { border-top:1px solid #e4e8ef; padding-top:22px; margin-top:22px; }
+    .benefits-page .closing-timeline { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:5px 0; font:clamp(11px,2.7vw,14px)/1.45 Arial,sans-serif; text-align:center; }
+    .benefits-page .closing-timeline > div { background:#edf0f1; padding:10px 4px; border-radius:4px; min-width:0; overflow-wrap:break-word; display:flex; flex-direction:column; justify-content:center; }
+    .benefits-page .closing-timeline small { display:block; font-size:.9em; margin:3px 0; }
+    .benefits-page .closing-actions > div { min-height:82px; background:#dce8f3; }
+    .benefits-page .closing-timeline .closing-estimate { background:#e9dfce; }
+    .benefits-page .closing-timeline .closing-x { background:#f3e7c3; }
+    .benefits-page .closing-timeline .closing-confirmed { background:#dcebdf; }
+    .benefits-page .closing-result { font:12px/1.5 Arial,sans-serif; color:#64748b; text-align:center; margin:12px 0 0; }
+    .benefits-page .closing-comparison figcaption { font:12px/1.5 Arial,sans-serif; color:#64748b; margin-top:20px; text-align:left; }
   </style>
 </head>
 <body>
@@ -101,6 +114,28 @@
           <p><strong>12 months × 30 days, plus a separate year-end period.</strong></p>
           <p>With twelve equally structured months, budgets, actual results, and statistical data could become easier to calculate, compare, and verify.<br>Fewer calendar-related adjustments could also mean fewer opportunities for mistakes.</p>
         </div>
+        <div class="audience-section" id="annual-closing"><p class="audience-label">FOR ACCOUNTING</p>
+<p><strong>Closing the Year Before the Year Ends</strong></p>
+<p>What if we could start the new year with the actual results of all twelve regular months already reflected in our systems?</p>
+<p>Today, when year-end figures are needed before actual amounts become available, we may have to record estimated expenses, reverse those entries on 1 January, and record the actual amounts later.</p>
+<p>Under Equilune, the twelve regular months could be closed at the end of day 360 (30 December).<br/>
+If accounting and IT staff were available to work during the Year-Crossing Days (X),<br/>
+actual amounts received in time could be recorded, results aggregated, systems updated, and balances carried forward.</p>
+<figure class="closing-comparison" aria-label="Comparison of illustrative year-end accounting workflows">
+  <div class="closing-title">Gregorian Calendar</div>
+  <div class="closing-timeline gregorian"><div>31 December</div><div>1 January</div><div>Later in January</div></div>
+  <div class="closing-timeline gregorian closing-actions"><div class="closing-estimate">Estimated entry<small>100</small></div><div class="closing-estimate">Reversing entry<small>−100</small></div><div>Actual entry<small>103</small></div></div>
+  <p class="closing-result">Estimate → Reverse → Record actual amount</p>
+  <div class="closing-title closing-second">The Equilune Calendar</div>
+  <div class="closing-timeline equilune"><div>30 December<small>Day 360</small></div><div class="closing-x">X<small>5 or 6 days</small></div><div>1 January</div></div>
+  <div class="closing-timeline equilune closing-actions"><div>Regular period ends</div><div class="closing-x">Record actual amount<small>103</small>Aggregate &amp; update</div><div class="closing-confirmed">Actual results reflected</div></div>
+  <p class="closing-result">Close → Process actuals → Begin the new year</p>
+  <figcaption>An illustrative internal reporting workflow, assuming the actual amount becomes available during X. Period widths are not proportional to their duration.</figcaption>
+</figure>
+<p>We often need actual monthly results as soon as possible. But do we need the results of X itself with the same urgency? The transactions occurring during X could be recorded separately and their results finalised after the new year begins, without treating them as January transactions. Full annual reporting would still cover all 365 or 366 days.</p>
+<p>For business leaders, this could mean having actual figures for the twelve regular months, rather than provisional figures, on 1 January.<br>For accounting staff, it could mean no longer having to record estimated entries and their subsequent reversals where actual amounts become available during X.</p>
+<p>Rather than automating the same sequence of entries, could we reduce the need for those entries in the first place?</p>
+</div>
         <div class="audience-section"><p class="audience-label">FOR FINANCE</p>
           <p>What about interest calculations?<br>Under Equilune, every month would contain exactly 30 days.<br>Daily interest calculations and interest calculations spanning several months could become much easier to manage.</p>
           <p>But what happens to interest during the Year-Crossing Days?<br>That could become a new area for negotiation and innovation.</p>
