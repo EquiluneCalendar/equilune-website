@@ -60,10 +60,13 @@
     </header>`;
 
 
-  const footer = `<footer class="equilune-footer"><div>✧</div><div class="brand">EQUILUNE</div>
-  <div translate="no" style="font-family:Georgia,serif;font-size:13px;color:#68748a;letter-spacing:0;margin:4px 0 12px;">/e.kʁi.lyn/</div>
-  <div>Two Ideas. One Calendar.</div></footer>`;
+const footer = `<footer class="equilune-footer"><div>✧</div><div class="brand">EQUILUNE</div>
+<div translate="no" style="font-family:Georgia,serif;font-size:13px;color:#68748a;letter-spacing:0;line-height:1.6;margin:4px 0 12px;">
+<div>/e.kʁi.lyn/</div>
+<div>/ˈiː.kwəl.luːn/</div></div>
+<div>Two Ideas. One Calendar.</div></footer>`;
 
+  
   const h = document.querySelector("[data-equilune-header]");
   const f = document.querySelector("[data-equilune-footer]");
 
