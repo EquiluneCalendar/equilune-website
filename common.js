@@ -169,3 +169,43 @@
     }
   });
 })();
+
+(() => {
+  const header = document.querySelector('.equilune-header');
+  const footer = document.querySelector('.equilune-footer');
+
+  if (!header || !footer) return;
+  if (footer.querySelector('.back-to-top')) return;
+
+  if (!header.id) header.id = 'page-top';
+
+  const link = document.createElement('a');
+
+  link.className = 'back-to-top';
+  link.href = '#' + header.id;
+  link.textContent = 'Back to top ↑';
+
+  link.style.cssText = `
+    display:block;
+    text-align:right;
+    font-family:Georgia,serif;
+    font-size:12px;
+    font-weight:normal;
+    color:#808897;
+    text-decoration:none;
+    letter-spacing:0;
+    margin:0 0 24px;
+  `;
+
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    header.scrollIntoView({
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 'instant' : 'smooth',
+      block:'start'
+    });
+  });
+
+  footer.prepend(link);
+})();
