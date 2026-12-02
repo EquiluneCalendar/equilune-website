@@ -1,3 +1,4 @@
+
 (() => {
   const pages = [
     ["index.html", "Home", "00 HOME", "The Equilune Calendar"],
@@ -59,14 +60,100 @@
       </details>
     </header>`;
 
+  const footer = `
+    <footer class="equilune-footer">
 
-const footer = `<footer class="equilune-footer"><div>✧</div><div class="brand">EQUILUNE</div>
-<div translate="no" style="font-family:Georgia,serif;font-size:13px;color:#68748a;letter-spacing:0;line-height:1.6;margin:4px 0 12px;">
-<div>/e.kʁi.lyn/</div>
-<div>/ˈiː.kwəl.luːn/</div></div>
-<div>Two Ideas. One Calendar.</div></footer>`;
+      <div class="brand">EQUILUNE</div>
 
-  
+      <div translate="no" style="
+        font-family:Georgia,serif;
+        font-size:13px;
+        color:#68748a;
+        letter-spacing:0;
+        line-height:1.6;
+        margin:4px 0 12px;
+      ">
+        <div>/e.kʁi.lyn/</div>
+        <div>/ˈiː.kwəl.luːn/</div>
+      </div>
+
+      <div>Two Ideas. One Calendar.</div>
+
+      <div style="
+        margin-top:30px;
+        text-align:center;
+        font-family:Georgia,serif;
+        font-size:13px;
+        color:#808897;
+        letter-spacing:0;
+        line-height:1.8;
+      ">
+
+        <a href="https://github.com/EquiluneCalendar"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="EquiluneCalendar on GitHub"
+           translate="no"
+           style="
+             display:inline-flex;
+             align-items:center;
+             justify-content:center;
+             gap:6px;
+             font-size:13px;
+             color:#808897;
+             text-decoration:none;
+             letter-spacing:0;
+           ">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+               width="13"
+               height="13"
+               viewBox="0 0 16 16"
+               fill="currentColor"
+               aria-hidden="true"
+               style="flex-shrink:0;">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+
+          <span>EquiluneCalendar</span>
+
+        </a>
+
+        <details class="ai-note" style="
+          max-width:640px;
+          margin:8px auto 0;
+          color:#808897;
+          font-size:13px;
+          line-height:1.8;
+          letter-spacing:0;
+        ">
+
+          <summary style="
+            cursor:pointer;
+            font-size:13px;
+            color:#808897;
+          ">
+            A Small Note
+          </summary>
+
+          <div style="
+            text-align:left;
+            padding:12px 8px;
+            color:#68748a;
+          ">
+            <p>I have made extensive use of AI to help build this website, supplement my knowledge in specialist areas, and express my ideas in a language other than my native language.</p>
+
+            <p>If you notice any inaccuracies or awkward expressions, please let me know in the comments section of <a href="10join.html" style="color:#365a8c;">10 JOIN THE CONVERSATION</a>.</p>
+
+            <p>Thank you!</p>
+          </div>
+
+        </details>
+
+      </div>
+
+    </footer>`;
+
   const h = document.querySelector("[data-equilune-header]");
   const f = document.querySelector("[data-equilune-footer]");
 
@@ -81,28 +168,4 @@ const footer = `<footer class="equilune-footer"><div>✧</div><div class="brand"
       a.setAttribute("aria-current", "page");
     }
   });
-})();
-
-(() => {
-  const footer = document.querySelector('.equilune-footer');
-  if (!footer || footer.querySelector('.ai-note')) return;
-
-  footer.insertAdjacentHTML('afterbegin', `
-    <details class="ai-note" style="
-      max-width:640px;
-      margin:0 auto 30px;
-      color:#68748a;
-      font-size:13px;
-      line-height:1.8;
-    ">
-      <summary style="cursor:pointer;">
-        A Small Note
-      </summary>
-      <div style="text-align:left;padding:12px 8px;">
-        <p>I have made extensive use of AI to help build this website, supplement my knowledge in specialist areas, and express my ideas in a language other than my native language.</p>
-        <p>If you notice any inaccuracies or awkward expressions, please let me know in the comments section of <a href="10join.html" style="color:#365a8c;">10 JOIN THE CONVERSATION</a>.</p>
-        <p>Thank you!</p>
-      </div>
-    </details>
-  `);
 })();
