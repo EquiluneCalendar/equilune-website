@@ -1,0 +1,32 @@
+# The Equilune Calendar (EQUILUNE)
+
+> An independent proposal for calendar reform, public holiday reform and Social Defragmentation, presented in 2026. It combines a perpetual 30-day-month calendar with the separation of cultural commemorations from standard days off.
+
+EQUILUNE is a proposal, not an adopted civil calendar or an official government initiative. Expected benefits require empirical evaluation. It retains twelve months, Gregorian leap-year rules and year numbering. Each regular month contains four seven-day weeks beginning on Monday, followed by two weekless Neutral Days (N), on days 29 and 30. After the regular 360-day period, five Year-Crossing Days (X), numbered December 31–35, are added, with December 36 in leap years. Under the proposed standard holiday model, Saturdays, Sundays, N and X are days off: 125 annually (126 in leap years), including monthly four-day breaks and a nine- or ten-day year-end break. The third week of every month (15–21) is a proposed Theme Week. Communities choose their themes; traditional observances may retain their dates.
+
+The proposal can be explored without changing the calendar: pilot Theme Weeks, monthly four-day breaks around the second Saturday (Friday through Monday), four-week planning and dual-calendar tools. January 1, 2035 and January 1, 2046 are proposed milestones, not deadlines. The intervening eleven years would support coexistence, consolidation and retirement of obsolete mechanisms. Optional U/X operational separation is described in the roadmap. The proposal discusses religious continuity, transition costs, fairness and international cooperation.
+
+## Primary documents
+- [White Paper](https://equilune-website.pages.dev/documents/equilune-white-paper.pdf): Specifications, applications, challenges and research agenda.
+- [Executive Summary](https://equilune-website.pages.dev/documents/equilune-executive-summary.pdf): Concise proposal and two-stage transition.
+- [All Contents of the Website](https://equilune-website.pages.dev/documents/all-contents-of-equilune-website.pdf): Website text and illustrations in PDF form; may differ from subsequently updated web pages.
+- [Open Letter](https://equilune-website.pages.dev/documents/equilune-open-letter.pdf): Invitation to consider the proposal.
+
+## Website
+- [Home](https://equilune-website.pages.dev/): Two ideas, one calendar.
+- [What?](https://equilune-website.pages.dev/01what): Calendar structure, holidays and Theme Weeks.
+- [Why?](https://equilune-website.pages.dev/02why): Everyday calendar-related coordination problems.
+- [The Idea](https://equilune-website.pages.dev/03the-idea): Social Defragmentation.
+- [Benefits](https://equilune-website.pages.dev/04benefits): Potential cultural, household, business and technical benefits; The Equilune Legacy.
+- [The Modules](https://equilune-website.pages.dev/05modules): Optional applications including fixed four-day work patterns, accounting, banking, interest, statistics and automation.
+- [A Different Kind of Change](https://equilune-website.pages.dev/06change): Re-editing rather than revolution.
+- [Open Questions](https://equilune-website.pages.dev/07questions): Religious continuity, traditions, infrastructure, costs, disadvantages and consensus.
+- [How?](https://equilune-website.pages.dev/08how): Seven-step roadmap, optional U/X separation and retirement of transitional mechanisms.
+- [Q&A](https://equilune-website.pages.dev/09qa): Practical questions and answers.
+- [Join the Conversation](https://equilune-website.pages.dev/10join): Public discussion.
+- [Responses](https://equilune-website.pages.dev/11responses): Responses to comments.
+- [Next](https://equilune-website.pages.dev/12next): Future development plans.
+
+## Optional
+- [Calendar specification (JSON)](https://equilune-website.pages.dev/equilune-spec.json): Machine-readable summary of the proposed calendar and optional models.
+- [Suggested citation](https://equilune-website.pages.dev/citation.txt): Citation information for the proposal.

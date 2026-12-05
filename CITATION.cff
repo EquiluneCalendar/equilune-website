@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you refer to this proposal, please cite it using the metadata below."
+title: "The Equilune Calendar: A Proposal for Social Defragmentation"
+type: dataset
+authors:
+  - name: "EQUILUNE"
+url: "https://equilune-website.pages.dev/"
+repository-code: "https://github.com/EquiluneCalendar/equilune-website"
+abstract: "An independent 2026 proposal for a regular civil calendar and the separation of cultural festivals from standard holidays."
+keywords:
+  - calendar reform
+  - perpetual calendar
+  - public holiday reform
+  - social defragmentation
+preferred-citation:
+  type: generic
+  title: "The Equilune Calendar: A Proposal for Social Defragmentation"
+  authors:
+    - name: "EQUILUNE"
+  year: 2026
+  url: "https://equilune-website.pages.dev/"
