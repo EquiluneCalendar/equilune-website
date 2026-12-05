@@ -1,4 +1,3 @@
-
 (() => {
   const pages = [
     ["index.html", "Home", "00 HOME", "The Equilune Calendar"],
@@ -208,4 +207,84 @@
   });
 
   footer.prepend(link);
+})();
+
+/* Optional sharing panel, separate from the existing footer. */
+(() => {
+  const footer = document.querySelector('.equilune-footer');
+  if (!footer || document.querySelector('.equilune-share')) return;
+
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const url = canonical ? canonical.href : location.origin + location.pathname;
+  const title = document.querySelector('meta[property="og:title"]')?.content || document.title;
+
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(title);
+
+  const destinations = [
+    ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
+    ['Bluesky', `https://bsky.app/intent/compose?text=${encodeURIComponent(title + '\n' + url)}`],
+    ['Hacker News', `https://news.ycombinator.com/submitlink?u=${u}&t=${t}`],
+    ['Hatena', `https://b.hatena.ne.jp/entry/panel/?url=${u}&btitle=${t}`]
+  ];
+
+  const panel = document.createElement('details');
+  panel.className = 'equilune-share';
+
+  panel.innerHTML = `<summary><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share this idea</span><span class="share-chevron" aria-hidden="true"></span></summary><div class="share-options"></div><div class="share-actions"></div><div class="share-status" role="status" aria-live="polite"></div>`;
+
+  const options = panel.querySelector('.share-options');
+  const actions = panel.querySelector('.share-actions');
+  const status = panel.querySelector('.share-status');
+
+  destinations.forEach(([name, href]) => {
+    const a = document.createElement('a');
+    a.textContent = name;
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    options.append(a);
+  });
+
+  const button = (label, handler) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', handler);
+    actions.append(b);
+  };
+
+  button('Copy link', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied.';
+    } catch {
+      const field = document.createElement('input');
+      field.type = 'text';
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute('aria-label', 'Page URL');
+      status.replaceChildren(field);
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, url.length);
+    }
+  });
+
+  if (typeof navigator.share === 'function') {
+    button('More…', async () => {
+      try {
+        await navigator.share({ title, url });
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          status.textContent = 'Sharing unavailable. Please use Copy link.';
+        }
+      }
+    });
+  }
+
+  footer.before(panel);
 })();
