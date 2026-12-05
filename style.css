@@ -83,3 +83,62 @@ main hr {
   width: 80%;
   border-top: 1px solid #e4e8ef;
 }
+
+/* Quiet, collapsed sharing panel before the shared footer. */
+.equilune-share {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 24px auto 28px;
+  padding: 0 16px;
+  text-align: center;
+  font: normal 13px/1.7 Georgia, serif;
+  letter-spacing: 0;
+  color: #68748a;
+}
+.equilune-share > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.equilune-share > summary::-webkit-details-marker { display: none; }
+.equilune-share > summary::marker { content: ''; }
+.equilune-share .share-chevron {
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin: -3px 2px 0;
+}
+.equilune-share[open] .share-chevron { transform: rotate(225deg); margin-top: 3px; }
+.equilune-share .share-options, .equilune-share .share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 16px;
+  margin: 4px 0;
+}
+.equilune-share .share-options a, .equilune-share .share-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.equilune-share:not([open]) > :not(summary) { display: none; }
+.equilune-share :is(a,button,summary):focus-visible { outline: 2px solid #68748a; outline-offset: 3px; }
+.equilune-share :is(a,button,summary):hover { color: #172646; }
+.equilune-share .share-status:empty { display: none; }
+.equilune-share .share-status input { box-sizing: border-box; max-width: 100%; width: 360px; font: inherit; }
+@media print { .equilune-share { display: none !important; } }
